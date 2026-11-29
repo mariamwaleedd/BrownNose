@@ -1,0 +1,41 @@
+.bn-pricetag {
+  position: relative;
+  display: inline-block;
+  width: clamp(92px, 9vw, 118px);
+  pointer-events: none;
+  user-select: none;
+  transform-origin: 24% 72%;
+  transition: transform 340ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.bn-pricetag__img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.bn-pricetag__text {
+  position: absolute;
+  left: 64%;
+  top: 28.2%;
+  transform: translate(-50%, -50%) rotate(-13.3deg);
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+  color: var(--color-green);
+  font-family: var(--font-sans);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.bn-pricetag__num {
+  font-size: clamp(0.76rem, 1vw, 0.92rem);
+  font-weight: var(--fw-bold);
+  letter-spacing: -0.02em;
+}
+
+.bn-pricetag__curr {
+  font-size: clamp(0.48rem, 0.62vw, 0.58rem);
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.02em;
+}

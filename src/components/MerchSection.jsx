@@ -11,8 +11,9 @@ const MERCH_PRODUCTS = [
     name: 'Brown Nose T-Shirt',
     baseLabel: 'White Shirt',
     image: whiteShirt,
-    tagLeft: '80.6%',
-    tagAngle: '-13.7deg',
+    tagLeft: '79.5%',
+    tagTop: '7.2%',
+    tagAngle: '-19.8deg',
     price: 800,
     sizes: ['White Shirt', 'White Shirt · S', 'White Shirt · M', 'White Shirt · L', 'White Shirt · XL'],
   },
@@ -21,8 +22,9 @@ const MERCH_PRODUCTS = [
     name: 'Brown Nose T-Shirt',
     baseLabel: 'Red Shirt',
     image: redShirt,
-    tagLeft: '80.1%',
-    tagAngle: '-12.8deg',
+    tagLeft: '79.1%',
+    tagTop: '7.2%',
+    tagAngle: '-19.2deg',
     price: 800,
     sizes: ['Red Shirt', 'Red Shirt · S', 'Red Shirt · M', 'Red Shirt · L', 'Red Shirt · XL'],
   },
@@ -31,8 +33,9 @@ const MERCH_PRODUCTS = [
     name: 'Brown Nose T-Shirt',
     baseLabel: 'Green Shirt',
     image: greenShirt,
-    tagLeft: '79.3%',
-    tagAngle: '-13.7deg',
+    tagLeft: '78.1%',
+    tagTop: '7.1%',
+    tagAngle: '-19.8deg',
     price: 800,
     sizes: ['Green Shirt', 'Green Shirt · S', 'Green Shirt · M', 'Green Shirt · L', 'Green Shirt · XL'],
   },
@@ -92,6 +95,7 @@ function MerchCard({ product, index, isVisible, cartItems = [], onUpdateQuantity
             className="bn-merch-card__price-tag"
             style={{
               left: product.tagLeft,
+              top: product.tagTop,
               '--tag-angle': product.tagAngle,
             }}
             aria-label={`${product.price} LE`}
@@ -154,7 +158,7 @@ function MerchCard({ product, index, isVisible, cartItems = [], onUpdateQuantity
         }}
         quantity={currentQty}
         onUpdateQuantity={onUpdateQuantity}
-        onAddFirst={() => setRehang(true)}
+        onAdd={() => setRehang(true)}
       />
     </article>
   );

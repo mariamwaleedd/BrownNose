@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import Navbar from '../components/Navbar.jsx';
+import Footer from '../components/Footer.jsx';
 import './SectionPage.css';
 
 export default function SectionPage({
@@ -25,6 +26,7 @@ export default function SectionPage({
           Back to Home
         </Link>
       </main>
+      <Footer />
     </div>
   );
 }

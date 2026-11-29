@@ -1,8 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import Navbar from '../components/Navbar.jsx';
+import ScrollEnhancer from '../components/ScrollEnhancer.jsx';
 import CoffeeSection from '../components/CoffeeSection.jsx';
 import MerchSection from '../components/MerchSection.jsx';
 import StorySection from '../components/StorySection.jsx';
+import WinterSection from '../components/WinterSection.jsx';
+import SubscriptionSection from '../components/SubscriptionSection.jsx';
+import PartnersSection from '../components/PartnersSection.jsx';
+import SocialSection from '../components/SocialSection.jsx';
+import Footer from '../components/Footer.jsx';
 import heroBg from '../assets/imgs/image 46.png';
 import characterLogo from '../assets/imgs/image 49.png';
 import wordmarkLogo from '../assets/imgs/logo.png';
@@ -63,7 +69,17 @@ export default function Home({
 
   return (
     <main className="bn-home">
+      <ScrollEnhancer />
+
+      <Navbar
+        variant="overlay"
+        cartItems={cartItems}
+        cartCount={cartCount}
+        onUpdateQuantity={onUpdateQuantity}
+      />
+
       <section
+        id="hero"
         ref={heroRef}
         className="bn-hero"
         onMouseMove={handlePointerMove}
@@ -74,13 +90,6 @@ export default function Home({
           <div className="bn-hero__overlay" />
           <div className="bn-hero__spotlight" />
         </div>
-
-        <Navbar
-          variant="overlay"
-          cartItems={cartItems}
-          cartCount={cartCount}
-          onUpdateQuantity={onUpdateQuantity}
-        />
 
         <div className="bn-hero__stage">
           <div className="bn-hero__wordmark-wrap">
@@ -140,7 +149,15 @@ export default function Home({
           >
             <span>Explore Coffee</span>
             <span className="bn-hero__scroll-arrow" aria-hidden="true">
-              ↓
+              <svg viewBox="0 0 16 16" fill="none">
+                <path
+                  d="M8 3V12.5M8 12.5L4 8.5M8 12.5L12 8.5"
+                  stroke="currentColor"
+                  strokeWidth="1.75"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
             </span>
           </button>
         </div>
@@ -157,6 +174,19 @@ export default function Home({
       />
 
       <StorySection />
+
+      <WinterSection
+        cartItems={cartItems}
+        onUpdateQuantity={onUpdateQuantity}
+      />
+
+      <SubscriptionSection onUpdateQuantity={onUpdateQuantity} />
+
+      <PartnersSection />
+
+      <SocialSection />
+
+      <Footer />
     </main>
   );
 }

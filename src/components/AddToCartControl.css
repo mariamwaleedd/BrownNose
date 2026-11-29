@@ -1,7 +1,23 @@
-.bn-add-cta {
+.bn-cart-action {
   margin-top: auto;
-  width: min(176px, 100%);
-  padding: 0.56rem 1.25rem;
+  width: min(224px, 100%);
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: stretch;
+  justify-items: center;
+  gap: 0.5rem;
+}
+
+.bn-cart-action.has-qty {
+  grid-template-columns: 1fr 1fr;
+  justify-items: stretch;
+}
+
+.bn-add-cta {
+  width: 100%;
+  max-width: 176px;
+  height: 36px;
+  padding: 0 0.75rem;
   border: 0;
   border-radius: var(--radius-sm);
   background-color: var(--color-neon-yellow);
@@ -10,6 +26,10 @@
   font-size: var(--text-xs);
   font-weight: var(--fw-bold);
   letter-spacing: 0.01em;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   box-shadow: 0 2px 0 rgba(26, 36, 35, 0.08);
   transition:
     transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1),
@@ -18,8 +38,12 @@
     box-shadow var(--transition-fast);
 }
 
+.bn-cart-action.has-qty .bn-add-cta {
+  max-width: none;
+}
+
 .bn-add-cta:hover {
-  transform: translateY(-3px) scale(1.03);
+  transform: translateY(-2px) scale(1.02);
   box-shadow: 0 8px 18px rgba(26, 36, 35, 0.16);
 }
 
@@ -28,28 +52,37 @@
 }
 
 .bn-qty-control {
-  margin-top: auto;
-  width: min(176px, 100%);
-  display: inline-grid;
+  width: 100%;
+  height: 36px;
+  display: grid;
   grid-template-columns: 1fr auto 1fr;
-  align-items: center;
+  align-items: stretch;
   border-radius: var(--radius-sm);
   background-color: var(--color-green);
   color: var(--color-neon-yellow);
-  box-shadow: 0 6px 16px rgba(26, 36, 35, 0.16);
+  box-shadow: 0 4px 12px rgba(26, 36, 35, 0.16);
   overflow: hidden;
-  animation: bnQtyPop 240ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  animation: bnQtyPop 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.bn-cart-action--on-red .bn-qty-control {
+  background-color: var(--color-cream);
+  color: var(--color-red);
 }
 
 .bn-qty-control__btn {
-  padding: 0.52rem 0.75rem;
+  padding: 0;
+  height: 100%;
   border: 0;
   background: transparent;
-  color: var(--color-neon-yellow);
+  color: inherit;
   font-family: var(--font-sans);
   font-size: var(--text-sm);
   font-weight: var(--fw-bold);
   line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   transition:
     background-color var(--transition-fast),
     color var(--transition-fast),
@@ -62,12 +95,14 @@
 }
 
 .bn-qty-control__btn:active {
-  transform: scale(0.92);
+  transform: scale(0.9);
 }
 
 .bn-qty-control__value {
-  min-width: 2rem;
-  text-align: center;
+  min-width: 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   font-family: var(--font-sans);
   font-size: var(--text-xs);
   font-weight: var(--fw-bold);
@@ -75,11 +110,11 @@
 
 @keyframes bnQtyPop {
   from {
-    opacity: 0.7;
-    transform: scale(0.92);
+    opacity: 0;
+    transform: translateX(-6px) scale(0.92);
   }
   to {
     opacity: 1;
-    transform: scale(1);
+    transform: translateX(0) scale(1);
   }
 }

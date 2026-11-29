@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { NavLink } from 'react-router-dom';
+import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import './Navbar.css';
 
 const DEFAULT_LINKS = [
@@ -10,6 +10,16 @@ const DEFAULT_LINKS = [
   { label: 'Menu', to: '/menu' },
 ];
 
+const SEARCH_TARGETS = [
+  { keywords: ['rwanda', 'ethiopia', 'burundi', 'kenya', 'coffee', 'bean', 'bag'], id: 'coffee', label: 'Coffee Collection' },
+  { keywords: ['shirt', 'tshirt', 't-shirt', 'merch', 'white', 'red', 'green'], id: 'merchandise', label: 'Merchandise' },
+  { keywords: ['story', 'giza', 'nose', '2019', 'bakery'], id: 'story', label: 'Our Story' },
+  { keywords: ['winter', 'hot chocolate', 'chocolate', 'marshmallow'], id: 'winter-signatures', label: 'Winter Signatures' },
+  { keywords: ['subscribe', 'subscription', 'v60', 'espresso', 'moka', 'aero'], id: 'subscription', label: 'Subscription' },
+  { keywords: ['wholesale', 'catering', 'event', 'party', 'book'], id: 'partners', label: 'Wholesale & Events' },
+  { keywords: ['social', 'instagram', 'tiktok'], id: 'social', label: 'Social Media' },
+];
+
 export default function Navbar({
   links = DEFAULT_LINKS,
   variant = 'overlay',
@@ -18,6 +28,7 @@ export default function Navbar({
   onUpdateQuantity,
   onSearch,
 }) {
+  const [scrolled, setScrolled] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [menuOpen, setMenuOpen] = useState(false);
@@ -25,6 +36,15 @@ export default function Navbar({
   const [feedback, setFeedback] = useState('');
   const searchInputRef = useRef(null);
   const cartRef = useRef(null);
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 36);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     if (searchOpen) {
@@ -34,7 +54,7 @@ export default function Navbar({
 
   useEffect(() => {
     if (!feedback) return;
-    const timer = setTimeout(() => setFeedback(''), 2200);
+    const timer = setTimeout(() => setFeedback(''), 2400);
     return () => clearTimeout(timer);
   }, [feedback]);
 
@@ -55,8 +75,27 @@ export default function Navbar({
     if (!trimmed) return;
     if (onSearch) {
       onSearch(trimmed);
+      return;
+    }
+
+    const lower = trimmed.toLowerCase();
+    const match = SEARCH_TARGETS.find((target) =>
+      target.keywords.some((kw) => lower.includes(kw))
+    );
+
+    if (match) {
+      if (pathname !== '/') {
+        navigate('/');
+        setTimeout(() => {
+          document.getElementById(match.id)?.scrollIntoView({ behavior: 'smooth' });
+        }, 120);
+      } else {
+        document.getElementById(match.id)?.scrollIntoView({ behavior: 'smooth' });
+      }
+      setFeedback(`Jumped to ${match.label}`);
+      setSearchOpen(false);
     } else {
-      setFeedback(`Searching for "${trimmed}"`);
+      setFeedback(`No exact match for "${trimmed}" — try coffee, shirt, winter, or wholesale`);
     }
   };
 
@@ -66,7 +105,9 @@ export default function Navbar({
   );
 
   return (
-    <header className={`bn-navbar bn-navbar--${variant}`}>
+    <header
+      className={`bn-navbar bn-navbar--${variant} ${scrolled ? 'is-scrolled' : ''}`}
+    >
       <div className="bn-navbar__inner">
         <div className="bn-navbar__left">
           <button
@@ -96,7 +137,7 @@ export default function Navbar({
               ref={searchInputRef}
               type="search"
               className="bn-search-input"
-              placeholder="Search roasts, merch..."
+              placeholder="Search coffee, merch..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               tabIndex={searchOpen ? 0 : -1}
@@ -128,7 +169,7 @@ export default function Navbar({
             type="button"
             className="bn-icon-btn bn-icon-btn--account"
             aria-label="Account"
-            onClick={() => setFeedback('Account coming soon')}
+            onClick={() => setFeedback('Member accounts launching soon!')}
           >
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <circle cx="12" cy="8.25" r="3.5" stroke="currentColor" strokeWidth="1.6" />

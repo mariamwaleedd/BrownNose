@@ -14,6 +14,9 @@ const COFFEE_PRODUCTS = [
     name: 'Rwanda Nyakizu',
     image: rwandaBag,
     aura: 'rgba(0, 70, 166, 0.28)',
+    tagLeft: '85.6%',
+    tagTop: '7.8%',
+    tagAngle: '-9.8deg',
     variants: [
       { label: '200 GM / Whole Bean', price: 600 },
       { label: '200 GM / Filter', price: 600 },
@@ -26,6 +29,9 @@ const COFFEE_PRODUCTS = [
     name: 'Ethiopia Daanisa',
     image: ethiopiaBag,
     aura: 'rgba(255, 253, 83, 0.46)',
+    tagLeft: '87.7%',
+    tagTop: '7.9%',
+    tagAngle: '-10deg',
     variants: [
       { label: '200 GM / Whole Bean', price: 650 },
       { label: '200 GM / Filter', price: 650 },
@@ -38,6 +44,9 @@ const COFFEE_PRODUCTS = [
     name: 'Burundi Yandaro',
     image: burundiBag,
     aura: 'rgba(228, 107, 102, 0.34)',
+    tagLeft: '86.6%',
+    tagTop: '8%',
+    tagAngle: '-9.8deg',
     variants: [
       { label: '200 GM / Whole Bean', price: 650 },
       { label: '200 GM / Filter', price: 650 },
@@ -50,6 +59,9 @@ const COFFEE_PRODUCTS = [
     name: 'Kenya Kajumoini',
     image: kenyaBag,
     aura: 'rgba(64, 19, 18, 0.28)',
+    tagLeft: '86.4%',
+    tagTop: '8%',
+    tagAngle: '-9.7deg',
     variants: [
       { label: '200 GM / Whole Bean', price: 650 },
       { label: '200 GM / Filter', price: 650 },
@@ -171,7 +183,15 @@ function CoffeeCard({ product, index, isVisible, cartItems = [], onUpdateQuantit
             className="bn-bag-card__img"
             draggable="false"
           />
-          <span className="bn-bag-card__price-tag" aria-label={`${selected.price} LE`}>
+          <span
+            className="bn-bag-card__price-tag"
+            style={{
+              left: product.tagLeft,
+              top: product.tagTop,
+              '--tag-angle': product.tagAngle,
+            }}
+            aria-label={`${selected.price} LE`}
+          >
             <span className="bn-bag-card__price-num">{selected.price}</span>
             <span className="bn-bag-card__price-curr">LE</span>
           </span>
@@ -227,7 +247,7 @@ function CoffeeCard({ product, index, isVisible, cartItems = [], onUpdateQuantit
         }}
         quantity={currentQty}
         onUpdateQuantity={onUpdateQuantity}
-        onAddFirst={() => setBursting(true)}
+        onAdd={() => setBursting(true)}
       />
     </article>
   );

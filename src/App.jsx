@@ -1,9 +1,13 @@
-import { useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import AppRouter from './routes/AppRouter.jsx';
+import Preloader from './components/Preloader.jsx';
+import ChatWidget from './components/ChatWidget.jsx';
 import './App.css';
 
 function App() {
   const [cartItems, setCartItems] = useState([]);
+  const [loaded, setLoaded] = useState(false);
+  const handlePreloaderDone = useCallback(() => setLoaded(true), []);
 
   const handleUpdateQuantity = (item, delta) => {
     const key = `${item.id}::${item.variant}`;
@@ -30,11 +34,13 @@ function App() {
 
   return (
     <div className="app-shell">
+      <Preloader onFinished={handlePreloaderDone} />
       <AppRouter
         cartItems={cartItems}
         cartCount={cartCount}
         onUpdateQuantity={handleUpdateQuantity}
       />
+      <ChatWidget />
     </div>
   );
 }
