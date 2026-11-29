@@ -85,7 +85,7 @@ export default function Home({
         onMouseLeave={handlePointerLeave}
       >
         <div className="bn-hero__bg-wrap" aria-hidden="true">
-          <img src={heroBg} alt="" className="bn-hero__bg" />
+          <img src={heroBg} alt="" className="bn-hero__bg" loading="lazy" decoding="async" />
           <div className="bn-hero__overlay" />
           <div className="bn-hero__spotlight" />
         </div>
@@ -97,6 +97,8 @@ export default function Home({
               alt="Brown Nose"
               className="bn-hero__wordmark"
               draggable="false"
+              loading="lazy"
+              decoding="async"
             />
           </div>
 
@@ -130,6 +132,8 @@ export default function Home({
                   alt="Brown Nose Coffee Character"
                   className="bn-hero__character"
                   draggable="false"
+                  loading="lazy"
+                  decoding="async"
                 />
               </span>
               {noteIndex >= 0 && (

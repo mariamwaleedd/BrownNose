@@ -182,6 +182,8 @@ function CoffeeCard({ product, index, isVisible, cartItems = [], onUpdateQuantit
             alt={product.name}
             className="bn-bag-card__img"
             draggable="false"
+            loading="lazy"
+            decoding="async"
           />
           <span
             className="bn-bag-card__price-tag"
@@ -283,7 +285,7 @@ export default function CoffeeSection({ cartItems = [], onUpdateQuantity }) {
       aria-labelledby="coffee-heading"
     >
       <div className="bn-coffee__scallop" aria-hidden="true">
-        <img src={scallopVector} alt="" className="bn-coffee__scallop-img" />
+        <img src={scallopVector} alt="" className="bn-coffee__scallop-img" loading="lazy" decoding="async" />
       </div>
 
       <div className="bn-coffee__body">
@@ -320,13 +322,13 @@ export default function CoffeeSection({ cartItems = [], onUpdateQuantity }) {
               {RIBBON_ITEMS.map((idx) => (
                 <span key={`navy-a-${idx}`} className="bn-ribbon__item">
                   <span>SPECIALTY COFFEE ROASTERS</span>
-                  <img src={ribbonIcon} alt="" aria-hidden="true" />
+                  <img src={ribbonIcon} alt="" aria-hidden="true" loading="lazy" decoding="async" />
                 </span>
               ))}
               {RIBBON_ITEMS.map((idx) => (
                 <span key={`navy-b-${idx}`} className="bn-ribbon__item" aria-hidden="true">
                   <span>SPECIALTY COFFEE ROASTERS</span>
-                  <img src={ribbonIcon} alt="" />
+                  <img src={ribbonIcon} alt="" loading="lazy" decoding="async" />
                 </span>
               ))}
             </div>
@@ -342,13 +344,13 @@ export default function CoffeeSection({ cartItems = [], onUpdateQuantity }) {
               {RIBBON_ITEMS.map((idx) => (
                 <span key={`green-a-${idx}`} className="bn-ribbon__item">
                   <span>SPECIALTY COFFEE ROASTERS</span>
-                  <img src={ribbonIcon} alt="" aria-hidden="true" />
+                  <img src={ribbonIcon} alt="" aria-hidden="true" loading="lazy" decoding="async" />
                 </span>
               ))}
               {RIBBON_ITEMS.map((idx) => (
                 <span key={`green-b-${idx}`} className="bn-ribbon__item" aria-hidden="true">
                   <span>SPECIALTY COFFEE ROASTERS</span>
-                  <img src={ribbonIcon} alt="" />
+                  <img src={ribbonIcon} alt="" loading="lazy" decoding="async" />
                 </span>
               ))}
             </div>

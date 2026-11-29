@@ -92,6 +92,8 @@ function WinterCard({ product, index, isVisible, cartItems = [], onUpdateQuantit
           alt={`${product.name} - ${selected.label}`}
           className="bn-winter-card__cup"
           draggable="false"
+          loading="lazy"
+          decoding="async"
         />
       </button>
 
@@ -221,13 +223,13 @@ export default function WinterSection({ cartItems = [], onUpdateQuantity }) {
             {RIBBON_ITEMS.map((idx) => (
               <span key={`winter-a-${idx}`} className="bn-ribbon__item">
                 <span>SPECIALTY COFFEE ROASTERS</span>
-                <img src={ribbonIcon} alt="" aria-hidden="true" />
+                <img src={ribbonIcon} alt="" aria-hidden="true" loading="lazy" decoding="async" />
               </span>
             ))}
             {RIBBON_ITEMS.map((idx) => (
               <span key={`winter-b-${idx}`} className="bn-ribbon__item" aria-hidden="true">
                 <span>SPECIALTY COFFEE ROASTERS</span>
-                <img src={ribbonIcon} alt="" />
+                <img src={ribbonIcon} alt="" loading="lazy" decoding="async" />
               </span>
             ))}
           </div>

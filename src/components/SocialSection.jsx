@@ -125,6 +125,8 @@ export default function SocialSection() {
                     alt={post.caption}
                     className="bn-social-card__img"
                     draggable="false"
+                    loading="lazy"
+                    decoding="async"
                   />
                   <div className="bn-social-card__overlay">
                     <span className="bn-social-card__view">View Post</span>
@@ -164,6 +166,8 @@ export default function SocialSection() {
               src={activePost.image}
               alt={activePost.caption}
               className="bn-lightbox__img"
+              loading="lazy"
+              decoding="async"
             />
             <div className="bn-lightbox__meta">
               <p>{activePost.caption}</p>

@@ -90,6 +90,8 @@ function MerchCard({ product, index, isVisible, cartItems = [], onUpdateQuantity
             alt={`${product.name} - ${product.baseLabel}`}
             className="bn-merch-card__img"
             draggable="false"
+            loading="lazy"
+            decoding="async"
           />
           <span
             className="bn-merch-card__price-tag"

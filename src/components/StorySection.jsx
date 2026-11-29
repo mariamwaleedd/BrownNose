@@ -45,7 +45,7 @@ export default function StorySection() {
       aria-labelledby="story-heading"
     >
       <div className="bn-story__bubbles bn-story__bubbles--top" aria-hidden="true">
-        <img src={pineBubbles} alt="" className="bn-story__bubbles-img" />
+        <img src={pineBubbles} alt="" className="bn-story__bubbles-img" loading="lazy" decoding="async" />
       </div>
 
       <div className="bn-story__body">
@@ -68,6 +68,8 @@ export default function StorySection() {
                 alt="Brown Nose character"
                 className="bn-story__character"
                 draggable="false"
+                loading="lazy"
+                decoding="async"
               />
             </button>
           </div>
@@ -140,7 +142,7 @@ export default function StorySection() {
       </div>
 
       <div className="bn-story__bubbles bn-story__bubbles--bottom" aria-hidden="true">
-        <img src={pineBubbles} alt="" className="bn-story__bubbles-img" />
+        <img src={pineBubbles} alt="" className="bn-story__bubbles-img" loading="lazy" decoding="async" />
       </div>
     </section>
   );

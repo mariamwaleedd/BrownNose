@@ -26,7 +26,7 @@ export default function Footer() {
   return (
     <footer id="footer" className="bn-footer-sec">
       <div className="bn-footer-sec__bubbles" aria-hidden="true">
-        <img src={footerBubbles} alt="" className="bn-footer-sec__bubbles-img" />
+        <img src={footerBubbles} alt="" className="bn-footer-sec__bubbles-img" loading="lazy" decoding="async" />
       </div>
 
       <div className="bn-footer-sec__body">
@@ -38,7 +38,7 @@ export default function Footer() {
           onClick={() => setSippingSide('left')}
           aria-label="Brown Nose character left"
         >
-          <img src={characterLogo} alt="" draggable="false" />
+          <img src={characterLogo} alt="" draggable="false" loading="lazy" decoding="async" />
         </button>
 
         <button
@@ -49,7 +49,7 @@ export default function Footer() {
           onClick={() => setSippingSide('right')}
           aria-label="Brown Nose character right"
         >
-          <img src={characterLogo} alt="" draggable="false" />
+          <img src={characterLogo} alt="" draggable="false" loading="lazy" decoding="async" />
         </button>
 
         <div className="bn-footer-sec__center">

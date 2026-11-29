@@ -12,6 +12,8 @@ export default function PriceTag({ price, currency = 'LE', className = '' }) {
         alt=""
         className="bn-pricetag__img"
         draggable="false"
+        loading="lazy"
+        decoding="async"
       />
       <span className="bn-pricetag__text">
         <span className="bn-pricetag__num">{price}</span>
