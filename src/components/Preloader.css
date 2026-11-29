@@ -24,7 +24,7 @@
 }
 
 .bn-preloader__logo {
-  width: clamp(100px, 18vw, 180px);
+  width: clamp(120px, 20vw, 220px);
   height: auto;
   animation: bnPreloaderPulse 1.4s ease-in-out infinite;
   filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.4));
@@ -51,6 +51,24 @@
   animation-delay: 0.4s;
 }
 
+/* Route-change mini loader */
+.bn-route-loader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 9998;
+  background: linear-gradient(
+    90deg,
+    var(--color-neon-yellow) 0%,
+    var(--color-navy) 50%,
+    var(--color-neon-yellow) 100%
+  );
+  background-size: 200% 100%;
+  animation: bnRouteSlide 500ms ease forwards;
+}
+
 @keyframes bnPreloaderPulse {
   0%, 100% {
     transform: scale(1) rotate(0deg);
@@ -71,9 +89,26 @@
   }
 }
 
+@keyframes bnRouteSlide {
+  0% {
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  50% {
+    transform: scaleX(0.7);
+    transform-origin: left;
+  }
+  100% {
+    transform: scaleX(1);
+    transform-origin: left;
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .bn-preloader__logo,
-  .bn-preloader__beans span {
+  .bn-preloader__beans span,
+  .bn-route-loader {
     animation: none !important;
     opacity: 1 !important;
   }

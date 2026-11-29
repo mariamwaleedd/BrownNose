@@ -17,6 +17,14 @@ const AUTO_REPLIES = {
   order: "You can add items to your cart right here on our site! Browse our coffee bags, merch, hot chocolates, or set up a subscription so you never run out. Need help with a specific order? Let us know! 🛒",
 };
 
+const KEYWORD_MAP = {
+  menu: ['menu', 'drink', 'coffee', 'espresso', 'latte', 'chocolate', 'food', 'bake'],
+  locations: ['location', 'where', 'address', 'find', 'branch', 'store'],
+  hours: ['hour', 'open', 'close', 'time', 'when'],
+  wholesale: ['wholesale', 'bulk', 'supply', 'partner', 'office', 'café', 'cafe', 'restaurant'],
+  order: ['order', 'cart', 'delivery', 'ship', 'buy', 'purchase', 'subscription'],
+};
+
 export default function ChatWidget() {
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState([
@@ -58,41 +66,17 @@ export default function ChatWidget() {
     setInput('');
 
     const lower = trimmed.toLowerCase();
-    const matched = Object.entries(AUTO_REPLIES).find(([, ], idx) => {
-      const keywords = {
-        menu: ['menu', 'drink', 'coffee', 'espresso', 'latte', 'chocolate', 'food', 'bake'],
-        locations: ['location', 'where', 'address', 'find', 'branch', 'store'],
-        hours: ['hour', 'open', 'close', 'time', 'when'],
-        wholesale: ['wholesale', 'bulk', 'supply', 'partner', 'office', 'café', 'cafe', 'restaurant'],
-        order: ['order', 'cart', 'delivery', 'ship', 'buy', 'purchase', 'subscription'],
-      };
-      const keys = Object.keys(keywords);
-      const matchKey = keys.find((k) =>
-        keywords[k].some((kw) => lower.includes(kw))
-      );
-      return matchKey;
-    });
-
-    if (matched) {
-      const keywords = {
-        menu: ['menu', 'drink', 'coffee', 'espresso', 'latte', 'chocolate', 'food', 'bake'],
-        locations: ['location', 'where', 'address', 'find', 'branch', 'store'],
-        hours: ['hour', 'open', 'close', 'time', 'when'],
-        wholesale: ['wholesale', 'bulk', 'supply', 'partner', 'office', 'café', 'cafe', 'restaurant'],
-        order: ['order', 'cart', 'delivery', 'ship', 'buy', 'purchase', 'subscription'],
-      };
-      const matchKey = Object.keys(keywords).find((k) =>
-        keywords[k].some((kw) => lower.includes(kw))
-      );
-      if (matchKey) {
-        addBotReply(AUTO_REPLIES[matchKey]);
-        return;
-      }
-    }
-
-    addBotReply(
-      "Thanks for reaching out! For specific inquiries, feel free to contact us through our Wholesale section or DM us on Instagram @brownnosecoffee. We're always happy to help! 😊"
+    const matchKey = Object.keys(KEYWORD_MAP).find((k) =>
+      KEYWORD_MAP[k].some((kw) => lower.includes(kw))
     );
+
+    if (matchKey) {
+      addBotReply(AUTO_REPLIES[matchKey]);
+    } else {
+      addBotReply(
+        "Thanks for reaching out! For specific inquiries, feel free to contact us through our Wholesale section or DM us on Instagram @brownnosecoffee. We're always happy to help! 😊"
+      );
+    }
   };
 
   return (

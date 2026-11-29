@@ -17,7 +17,6 @@ import './Home.css';
 const TITLE_LINES = ['BROWN', 'NOSE', 'COFFEE'];
 
 const ROAST_NOTES = [
-  'Damn Fine Coffee',
   'Specialty Coffee Roasters',
   'Small Batch · Freshly Brewed',
 ];

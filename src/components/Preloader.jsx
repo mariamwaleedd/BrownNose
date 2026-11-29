@@ -1,24 +1,25 @@
 import { useEffect, useState } from 'react';
-import logo from '../assets/imgs/image 49.png';
+import { useLocation } from 'react-router-dom';
+import logo from '../assets/imgs/logo.png';
 import './Preloader.css';
 
-export default function Preloader({ onFinished }) {
-  const [hiding, setHiding] = useState(false);
-  const [gone, setGone] = useState(false);
+export default function Preloader() {
+  const [phase, setPhase] = useState('loading'); // 'loading' | 'hiding' | 'done'
+  const [routeLoading, setRouteLoading] = useState(false);
+  const { pathname } = useLocation();
+  const isFirstMount = useState(true);
 
+  /* Initial page load */
   useEffect(() => {
-    const minDelay = 1800;
+    const minDelay = 1600;
     const start = Date.now();
 
     const finish = () => {
       const elapsed = Date.now() - start;
       const remaining = Math.max(0, minDelay - elapsed);
       setTimeout(() => {
-        setHiding(true);
-        setTimeout(() => {
-          setGone(true);
-          onFinished?.();
-        }, 650);
+        setPhase('hiding');
+        setTimeout(() => setPhase('done'), 600);
       }, remaining);
     };
 
@@ -28,25 +29,44 @@ export default function Preloader({ onFinished }) {
       window.addEventListener('load', finish, { once: true });
       return () => window.removeEventListener('load', finish);
     }
-  }, [onFinished]);
+  }, []);
 
-  if (gone) return null;
+  /* Route-change transition (skip the very first mount) */
+  useEffect(() => {
+    if (isFirstMount[0]) {
+      isFirstMount[0] = false;
+      return;
+    }
+    setRouteLoading(true);
+    const timer = setTimeout(() => setRouteLoading(false), 500);
+    return () => clearTimeout(timer);
+  }, [pathname]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  return (
-    <div className={`bn-preloader ${hiding ? 'is-hiding' : ''}`} aria-hidden="true">
-      <div className="bn-preloader__inner">
-        <img
-          src={logo}
-          alt=""
-          className="bn-preloader__logo"
-          draggable="false"
-        />
-        <div className="bn-preloader__beans">
-          <span />
-          <span />
-          <span />
+  /* Full-page preloader (initial load only) */
+  if (phase !== 'done') {
+    return (
+      <div className={`bn-preloader ${phase === 'hiding' ? 'is-hiding' : ''}`} aria-hidden="true">
+        <div className="bn-preloader__inner">
+          <img
+            src={logo}
+            alt=""
+            className="bn-preloader__logo"
+            draggable="false"
+          />
+          <div className="bn-preloader__beans">
+            <span />
+            <span />
+            <span />
+          </div>
         </div>
       </div>
-    </div>
-  );
+    );
+  }
+
+  /* Route-change mini loader bar */
+  if (routeLoading) {
+    return <div className="bn-route-loader" aria-hidden="true" />;
+  }
+
+  return null;
 }

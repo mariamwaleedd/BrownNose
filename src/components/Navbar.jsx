@@ -11,13 +11,14 @@ const DEFAULT_LINKS = [
 ];
 
 const SEARCH_TARGETS = [
-  { keywords: ['rwanda', 'ethiopia', 'burundi', 'kenya', 'coffee', 'bean', 'bag'], id: 'coffee', label: 'Coffee Collection' },
-  { keywords: ['shirt', 'tshirt', 't-shirt', 'merch', 'white', 'red', 'green'], id: 'merchandise', label: 'Merchandise' },
-  { keywords: ['story', 'giza', 'nose', '2019', 'bakery'], id: 'story', label: 'Our Story' },
-  { keywords: ['winter', 'hot chocolate', 'chocolate', 'marshmallow'], id: 'winter-signatures', label: 'Winter Signatures' },
-  { keywords: ['subscribe', 'subscription', 'v60', 'espresso', 'moka', 'aero'], id: 'subscription', label: 'Subscription' },
-  { keywords: ['wholesale', 'catering', 'event', 'party', 'book'], id: 'partners', label: 'Wholesale & Events' },
-  { keywords: ['social', 'instagram', 'tiktok'], id: 'social', label: 'Social Media' },
+  { keywords: ['rwanda', 'ethiopia', 'burundi', 'kenya', 'coffee', 'bean', 'bag', 'roast'], id: 'coffee', label: 'Coffee Collection', icon: '☕' },
+  { keywords: ['shirt', 'tshirt', 't-shirt', 'merch', 'merchandise', 'white', 'red', 'green', 'wear'], id: 'merchandise', label: 'Merchandise', icon: '👕' },
+  { keywords: ['story', 'giza', 'nose', '2019', 'bakery', 'about', 'who'], id: 'story', label: 'Our Story', icon: '📖' },
+  { keywords: ['winter', 'hot chocolate', 'chocolate', 'marshmallow', 'cocoa', 'warm'], id: 'winter-signatures', label: 'Winter Signatures', icon: '🍫' },
+  { keywords: ['subscribe', 'subscription', 'v60', 'espresso', 'moka', 'aero', 'deliver', 'recurring'], id: 'subscription', label: 'Subscription', icon: '📦' },
+  { keywords: ['wholesale', 'catering', 'event', 'party', 'book', 'bulk', 'partner', 'office'], id: 'partners', label: 'Wholesale & Events', icon: '🤝' },
+  { keywords: ['social', 'instagram', 'tiktok', 'follow', 'media'], id: 'social', label: 'Social Media', icon: '📱' },
+  { keywords: ['home', 'top', 'hero', 'start'], id: 'hero', label: 'Back to Top', icon: '🏠' },
 ];
 
 export default function Navbar({
@@ -31,10 +32,12 @@ export default function Navbar({
   const [scrolled, setScrolled] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+  const [searchResults, setSearchResults] = useState([]);
   const [menuOpen, setMenuOpen] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
   const [feedback, setFeedback] = useState('');
   const searchInputRef = useRef(null);
+  const searchWrapRef = useRef(null);
   const cartRef = useRef(null);
   const { pathname } = useLocation();
   const navigate = useNavigate();
@@ -49,6 +52,9 @@ export default function Navbar({
   useEffect(() => {
     if (searchOpen) {
       searchInputRef.current?.focus();
+    } else {
+      setSearchQuery('');
+      setSearchResults([]);
     }
   }, [searchOpen]);
 
@@ -69,6 +75,54 @@ export default function Navbar({
     return () => document.removeEventListener('mousedown', handleOutside);
   }, [cartOpen]);
 
+  /* Close search dropdown when clicking outside */
+  useEffect(() => {
+    if (!searchOpen) return;
+    const handleOutside = (e) => {
+      if (searchWrapRef.current && !searchWrapRef.current.contains(e.target)) {
+        setSearchOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleOutside);
+    return () => document.removeEventListener('mousedown', handleOutside);
+  }, [searchOpen]);
+
+  /* Live search filtering */
+  const handleSearchChange = (e) => {
+    const val = e.target.value;
+    setSearchQuery(val);
+    const lower = val.trim().toLowerCase();
+    if (!lower) {
+      setSearchResults([]);
+      return;
+    }
+    const matches = SEARCH_TARGETS.filter((target) =>
+      target.keywords.some((kw) => kw.includes(lower) || lower.includes(kw))
+    );
+    setSearchResults(matches);
+  };
+
+  const scrollToTarget = (target) => {
+    if (pathname !== '/') {
+      navigate('/');
+      setTimeout(() => {
+        if (target.id === 'hero') {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          document.getElementById(target.id)?.scrollIntoView({ behavior: 'smooth' });
+        }
+      }, 150);
+    } else if (target.id === 'hero') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      document.getElementById(target.id)?.scrollIntoView({ behavior: 'smooth' });
+    }
+    setFeedback(`Jumped to ${target.label}`);
+    setSearchOpen(false);
+    setSearchQuery('');
+    setSearchResults([]);
+  };
+
   const handleSearchSubmit = (e) => {
     e.preventDefault();
     const trimmed = searchQuery.trim();
@@ -78,24 +132,10 @@ export default function Navbar({
       return;
     }
 
-    const lower = trimmed.toLowerCase();
-    const match = SEARCH_TARGETS.find((target) =>
-      target.keywords.some((kw) => lower.includes(kw))
-    );
-
-    if (match) {
-      if (pathname !== '/') {
-        navigate('/');
-        setTimeout(() => {
-          document.getElementById(match.id)?.scrollIntoView({ behavior: 'smooth' });
-        }, 120);
-      } else {
-        document.getElementById(match.id)?.scrollIntoView({ behavior: 'smooth' });
-      }
-      setFeedback(`Jumped to ${match.label}`);
-      setSearchOpen(false);
+    if (searchResults.length > 0) {
+      scrollToTarget(searchResults[0]);
     } else {
-      setFeedback(`No exact match for "${trimmed}" — try coffee, shirt, winter, or wholesale`);
+      setFeedback(`No match for "${trimmed}" — try coffee, shirt, winter, or wholesale`);
     }
   };
 
@@ -109,7 +149,7 @@ export default function Navbar({
       className={`bn-navbar bn-navbar--${variant} ${scrolled ? 'is-scrolled' : ''}`}
     >
       <div className="bn-navbar__inner">
-        <div className="bn-navbar__left">
+        <div className="bn-navbar__left" ref={searchWrapRef}>
           <button
             type="button"
             className={`bn-icon-btn bn-icon-btn--search ${searchOpen ? 'is-active' : ''}`}
@@ -139,9 +179,33 @@ export default function Navbar({
               className="bn-search-input"
               placeholder="Search coffee, merch..."
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={handleSearchChange}
               tabIndex={searchOpen ? 0 : -1}
             />
+
+            {searchOpen && searchQuery.trim() && (
+              <div className="bn-search-dropdown" role="listbox">
+                {searchResults.length > 0 ? (
+                  searchResults.map((r) => (
+                    <button
+                      key={r.id}
+                      type="button"
+                      className="bn-search-result"
+                      role="option"
+                      onClick={() => scrollToTarget(r)}
+                    >
+                      <span className="bn-search-result__icon">{r.icon}</span>
+                      <span className="bn-search-result__label">{r.label}</span>
+                      <span className="bn-search-result__arrow">↗</span>
+                    </button>
+                  ))
+                ) : (
+                  <div className="bn-search-empty">
+                    No results for &ldquo;{searchQuery.trim()}&rdquo;
+                  </div>
+                )}
+              </div>
+            )}
           </form>
         </div>
 
