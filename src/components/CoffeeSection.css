@@ -8,10 +8,10 @@
 /* Full unclipped rounded bubble edge from Vector.png */
 .bn-coffee__scallop {
   width: 100%;
-  height: clamp(58px, 9.5vw, 150px);
+  height: clamp(46px, 7.5vw, 118px);
   overflow: hidden;
   pointer-events: none;
-  margin-bottom: -4px;
+  margin-bottom: -8px;
 }
 
 .bn-coffee__scallop-img {
