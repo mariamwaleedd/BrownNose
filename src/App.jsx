@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import AppRouter from './routes/AppRouter.jsx';
 import Preloader from './components/Preloader.jsx';
 import ChatWidget from './components/ChatWidget.jsx';
+import CursorGlow from './components/CursorGlow.jsx';
 import './App.css';
 
 function App() {
@@ -32,6 +33,7 @@ function App() {
 
   return (
     <div className="app-shell">
+      <CursorGlow />
       <Preloader />
       <AppRouter
         cartItems={cartItems}

@@ -1,0 +1,31 @@
+.bn-cursor-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 240px;
+  height: 240px;
+  margin-left: -120px;
+  margin-top: -120px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9990;
+  opacity: 0;
+  background: radial-gradient(
+    circle,
+    rgba(255, 253, 83, 0.14) 0%,
+    rgba(255, 253, 83, 0.05) 45%,
+    transparent 72%
+  );
+  transition: opacity 260ms ease;
+  will-change: transform;
+}
+
+.bn-cursor-glow.is-visible {
+  opacity: 1;
+}
+
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .bn-cursor-glow {
+    display: none;
+  }
+}
