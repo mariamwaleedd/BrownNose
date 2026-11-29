@@ -2,16 +2,16 @@
   position: relative;
   z-index: 8;
   width: 100%;
-  margin-top: clamp(-120px, -8.5vw, -48px);
+  margin-top: clamp(-140px, -10.5vw, -58px);
 }
 
 /* Full unclipped rounded bubble edge from Vector.png */
 .bn-coffee__scallop {
   width: 100%;
-  height: auto;
+  height: clamp(46px, 7.5vw, 118px);
   overflow: hidden;
   pointer-events: none;
-  margin-bottom: -4px;
+  margin-bottom: -8px;
 }
 
 .bn-coffee__scallop-img {
