@@ -65,7 +65,7 @@ export default function SocialSection() {
         <div className={`bn-social__header ${isVisible ? 'is-visible' : ''}`}>
           <div className="bn-social__handle-row">
             <a
-              href="https://instagram.com"
+              href="https://www.instagram.com/brownnosecoffee/?hl=en"
               target="_blank"
               rel="noreferrer"
               className="bn-social__icon-link"
@@ -91,7 +91,14 @@ export default function SocialSection() {
                 />
               </svg>
             </a>
-            <span className="bn-social__handle">@brownnosecoffee</span>
+            <a
+              href="https://www.instagram.com/brownnosecoffee/?hl=en"
+              target="_blank"
+              rel="noreferrer"
+              className="bn-social__handle"
+            >
+              @brownnosecoffee
+            </a>
           </div>
 
           <h2 id="social-heading" className="bn-social__heading">
