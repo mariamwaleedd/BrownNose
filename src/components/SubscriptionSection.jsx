@@ -20,8 +20,9 @@ export default function SubscriptionSection({ cartItems = [], onUpdateQuantity }
 
   const selectedFreq = FREQUENCIES[freqIdx];
   const subKey = `subscription::${brewMethod} · ${selectedFreq.label}`;
-  const subQty = cartItems.find((entry) => entry.key === subKey)?.qty ?? 0;
-  const displayPrice = selectedFreq.price * Math.max(1, subQty);
+  const existingSub = cartItems.find((entry) => entry.id === 'subscription');
+  const isSamePlanActive = existingSub?.key === subKey;
+  const hasDifferentPlan = Boolean(existingSub && !isSamePlanActive);
 
   useEffect(() => {
     const el = cardRef.current;
@@ -52,6 +53,11 @@ export default function SubscriptionSection({ cartItems = [], onUpdateQuantity }
   }, [subscribedMsg]);
 
   const handleStart = () => {
+    setTagPulse(true);
+    if (isSamePlanActive) {
+      setSubscribedMsg(`Active in cart: ${brewMethod} (${selectedFreq.label}) · 1 per order ✓`);
+      return;
+    }
     onUpdateQuantity?.(
       {
         id: 'subscription',
@@ -61,9 +67,18 @@ export default function SubscriptionSection({ cartItems = [], onUpdateQuantity }
       },
       1
     );
-    setTagPulse(true);
-    setSubscribedMsg(`Added ${brewMethod} (${selectedFreq.label}) to cart ✓`);
+    setSubscribedMsg(
+      hasDifferentPlan
+        ? `Switched plan to ${brewMethod} (${selectedFreq.label}) ✓`
+        : `Added ${brewMethod} (${selectedFreq.label}) to cart ✓`
+    );
   };
+
+  const ctaLabel = isSamePlanActive
+    ? 'Subscription Active in Cart ✓'
+    : hasDifferentPlan
+      ? 'Switch My Subscription'
+      : 'Start My Subscription';
 
   return (
     <section
@@ -78,7 +93,7 @@ export default function SubscriptionSection({ cartItems = [], onUpdateQuantity }
             tagPulse ? 'is-pulsing' : ''
           }`}
         >
-          <PriceTag price={displayPrice} className="bn-sub__pricetag" />
+          <PriceTag price={selectedFreq.price} className="bn-sub__pricetag" />
 
           <div className="bn-sub__left">
             <h2 id="sub-heading" className="bn-sub__title">
@@ -94,7 +109,7 @@ export default function SubscriptionSection({ cartItems = [], onUpdateQuantity }
               className="bn-sub__cta"
               onClick={handleStart}
             >
-              Start My Subscription
+              {ctaLabel}
             </button>
             {subscribedMsg && (
               <p className="bn-sub__status" role="status">

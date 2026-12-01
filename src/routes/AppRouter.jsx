@@ -14,36 +14,39 @@ const PAGE_TITLES = {
 export default function AppRouter({
   cartItems = [],
   cartCount = 0,
+  orders = [],
   onUpdateQuantity,
+  onClearCart,
+  onPlaceOrder,
 }) {
   const { pathname } = useLocation();
 
   useEffect(() => {
     const pageName = PAGE_TITLES[pathname] ?? 'Home';
     document.title = `Brown Nose - ${pageName}`;
+    window.scrollTo({ top: 0, behavior: 'auto' });
   }, [pathname]);
+
+  const sharedProps = {
+    cartItems,
+    cartCount,
+    orders,
+    onUpdateQuantity,
+    onClearCart,
+    onPlaceOrder,
+  };
 
   return (
     <Routes>
-      <Route
-        path="/"
-        element={
-          <Home
-            cartItems={cartItems}
-            cartCount={cartCount}
-            onUpdateQuantity={onUpdateQuantity}
-          />
-        }
-      />
+      <Route path="/" element={<Home {...sharedProps} />} />
       <Route
         path="/shop"
         element={
           <SectionPage
+            section="shop"
             title="SHOP"
-            subtitle="Single-origin beans, house blends, and Brown Nose merch."
-            cartItems={cartItems}
-            cartCount={cartCount}
-            onUpdateQuantity={onUpdateQuantity}
+            subtitle="Single-origin beans, house merch, and coffee subscriptions."
+            {...sharedProps}
           />
         }
       />
@@ -51,11 +54,10 @@ export default function AppRouter({
         path="/wholesale"
         element={
           <SectionPage
+            section="wholesale"
             title="WHOLESALE"
             subtitle="Partner with Brown Nose Specialty Coffee Roasters."
-            cartItems={cartItems}
-            cartCount={cartCount}
-            onUpdateQuantity={onUpdateQuantity}
+            {...sharedProps}
           />
         }
       />
@@ -63,11 +65,10 @@ export default function AppRouter({
         path="/locations"
         element={
           <SectionPage
+            section="locations"
             title="LOCATIONS"
-            subtitle="Find our coffee bars and roastery spots near you."
-            cartItems={cartItems}
-            cartCount={cartCount}
-            onUpdateQuantity={onUpdateQuantity}
+            subtitle="Visit our Giza roastery and coffee bar."
+            {...sharedProps}
           />
         }
       />
@@ -75,11 +76,10 @@ export default function AppRouter({
         path="/menu"
         element={
           <SectionPage
+            section="menu"
             title="MENU"
-            subtitle="Espresso drinks, filter brews, and fresh bakes."
-            cartItems={cartItems}
-            cartCount={cartCount}
-            onUpdateQuantity={onUpdateQuantity}
+            subtitle="Espresso drinks, filter brews, winter signatures, and fresh bakes."
+            {...sharedProps}
           />
         }
       />

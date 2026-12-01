@@ -16,19 +16,16 @@ import './Home.css';
 
 const TITLE_LINES = ['BROWN', 'NOSE', 'COFFEE'];
 
-const ROAST_NOTES = [
-  'Specialty Coffee Roasters',
-  'Small Batch · Freshly Brewed',
-];
-
 export default function Home({
   cartItems = [],
   cartCount = 0,
+  orders = [],
   onUpdateQuantity,
+  onClearCart,
+  onPlaceOrder,
 }) {
   const heroRef = useRef(null);
   const [sipping, setSipping] = useState(false);
-  const [noteIndex, setNoteIndex] = useState(-1);
 
   useEffect(() => {
     if (!sipping) return;
@@ -59,7 +56,6 @@ export default function Home({
 
   const handleLogoInteract = () => {
     setSipping(true);
-    setNoteIndex((prev) => (prev + 1) % ROAST_NOTES.length);
   };
 
   const scrollToCoffee = () => {
@@ -74,7 +70,10 @@ export default function Home({
         variant="overlay"
         cartItems={cartItems}
         cartCount={cartCount}
+        orders={orders}
         onUpdateQuantity={onUpdateQuantity}
+        onClearCart={onClearCart}
+        onPlaceOrder={onPlaceOrder}
       />
 
       <section
@@ -125,7 +124,7 @@ export default function Home({
               type="button"
               className={`bn-hero__character-btn ${sipping ? 'is-sipping' : ''}`}
               onClick={handleLogoInteract}
-              aria-label="Brown Nose character logo — click for roast note"
+              aria-label="Brown Nose character logo"
             >
               <span className="bn-hero__steam" aria-hidden="true">
                 <span />
@@ -142,11 +141,6 @@ export default function Home({
                   decoding="async"
                 />
               </span>
-              {noteIndex >= 0 && (
-                <span key={noteIndex} className="bn-hero__note" role="status">
-                  {ROAST_NOTES[noteIndex]}
-                </span>
-              )}
             </button>
           </div>
 
