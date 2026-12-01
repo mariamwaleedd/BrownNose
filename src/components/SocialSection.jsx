@@ -1,8 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import social1 from '../assets/imgs/image 55.png';
-import social2 from '../assets/imgs/image 48.png';
-import social3 from '../assets/imgs/image 56.png';
+import social2 from '../assets/imgs/social-colo.jpg';
+import social3 from '../assets/imgs/image 48.png';
+import social4 from '../assets/imgs/social-reqaf.jpg';
+import social5 from '../assets/imgs/image 56.png';
+import social6 from '../assets/imgs/social-milkyway.jpg';
 import './SocialSection.css';
+
+const INSTAGRAM_URL = 'https://www.instagram.com/brownnosecoffee/?hl=en';
 
 const SOCIAL_POSTS = [
   {
@@ -14,14 +19,32 @@ const SOCIAL_POSTS = [
   {
     id: 'post-2',
     image: social2,
-    caption: 'Freshly roasted single-origin beans straight into the bag.',
-    likes: 412,
+    caption: 'COLO-65 fresh off the roaster — milk chocolate, molasses & mandarin.',
+    likes: 347,
   },
   {
     id: 'post-3',
     image: social3,
+    caption: 'Freshly roasted single-origin beans straight into the bag.',
+    likes: 412,
+  },
+  {
+    id: 'post-4',
+    image: social4,
+    caption: 'Pour-over drip mornings — Brown Nose × ReQaf collaboration.',
+    likes: 318,
+  },
+  {
+    id: 'post-5',
+    image: social5,
     caption: 'Dialing in syrupy morning espresso shots.',
     likes: 359,
+  },
+  {
+    id: 'post-6',
+    image: social6,
+    caption: 'Rich crema pulling slow into our signature espresso cup.',
+    likes: 296,
   },
 ];
 
@@ -53,6 +76,7 @@ export default function SocialSection() {
   };
 
   const activePost = activePostIdx !== null ? SOCIAL_POSTS[activePostIdx] : null;
+  const marqueePosts = [...SOCIAL_POSTS, ...SOCIAL_POSTS];
 
   return (
     <section
@@ -65,7 +89,7 @@ export default function SocialSection() {
         <div className={`bn-social__header ${isVisible ? 'is-visible' : ''}`}>
           <div className="bn-social__handle-row">
             <a
-              href="https://www.instagram.com/brownnosecoffee/?hl=en"
+              href={INSTAGRAM_URL}
               target="_blank"
               rel="noreferrer"
               className="bn-social__icon-link"
@@ -92,7 +116,7 @@ export default function SocialSection() {
               </svg>
             </a>
             <a
-              href="https://www.instagram.com/brownnosecoffee/?hl=en"
+              href={INSTAGRAM_URL}
               target="_blank"
               rel="noreferrer"
               className="bn-social__handle"
@@ -105,25 +129,32 @@ export default function SocialSection() {
             CHECK US ON SOCIAL MEDIA
           </h2>
         </div>
+      </div>
 
-        <div className="bn-social__grid">
-          {SOCIAL_POSTS.map((post, idx) => {
+      <div
+        className={`bn-social__viewport ${isVisible ? 'is-visible' : ''}`}
+        aria-label="Brown Nose Instagram feed gallery"
+      >
+        <div className={`bn-social__track ${activePost ? 'is-paused' : ''}`}>
+          {marqueePosts.map((post, idx) => {
+            const sourceIdx = idx % SOCIAL_POSTS.length;
+            const isDuplicate = idx >= SOCIAL_POSTS.length;
             const isLiked = !!likedIds[post.id];
             return (
               <div
-                key={post.id}
-                className={`bn-social-card ${isVisible ? 'is-visible' : ''}`}
-                style={{ '--social-delay': `${idx * 110}ms` }}
+                key={`${post.id}-${idx}`}
+                className="bn-social-card"
+                aria-hidden={isDuplicate || undefined}
               >
                 <div
                   role="button"
-                  tabIndex={0}
+                  tabIndex={isDuplicate ? -1 : 0}
                   className="bn-social-card__frame"
-                  onClick={() => setActivePostIdx(idx)}
+                  onClick={() => setActivePostIdx(sourceIdx)}
                   onKeyDown={(e) => {
                     if (e.key === 'Enter' || e.key === ' ') {
                       e.preventDefault();
-                      setActivePostIdx(idx);
+                      setActivePostIdx(sourceIdx);
                     }
                   }}
                 >
@@ -139,6 +170,7 @@ export default function SocialSection() {
                     <span className="bn-social-card__view">View Post</span>
                     <button
                       type="button"
+                      tabIndex={isDuplicate ? -1 : 0}
                       className={`bn-social-card__like ${isLiked ? 'is-liked' : ''}`}
                       aria-label={isLiked ? 'Unlike post' : 'Like post'}
                       onClick={(e) => toggleLike(e, post.id)}
@@ -189,6 +221,14 @@ export default function SocialSection() {
                 >
                   ← Prev
                 </button>
+                <a
+                  href={INSTAGRAM_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="bn-lightbox__ig"
+                >
+                  @brownnosecoffee ↗
+                </a>
                 <button
                   type="button"
                   onClick={() =>
