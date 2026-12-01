@@ -73,9 +73,9 @@
 }
 
 .bn-partner-card--coral {
-  background-color: var(--color-coral);
+  background-color: var(--color-red);
   color: var(--color-cream);
-  border: 2px solid rgba(255, 250, 231, 0.22);
+  border: 2px solid rgba(255, 250, 231, 0.16);
 }
 
 .bn-partner-card:hover {
@@ -167,9 +167,9 @@
 }
 
 .bn-partner-card--green .bn-partner-card__eyebrow {
-  background-color: rgba(242, 121, 92, 0.16);
-  color: var(--color-coral);
-  border: 1px solid rgba(242, 121, 92, 0.38);
+  background-color: rgba(255, 253, 83, 0.14);
+  color: var(--color-neon-yellow);
+  border: 1px solid rgba(255, 253, 83, 0.38);
 }
 
 .bn-partner-card--coral .bn-partner-card__eyebrow {
@@ -251,8 +251,8 @@
 }
 
 .bn-partner-card--coral .bn-partner-card__cta {
-  background-color: var(--color-green);
-  color: var(--color-neon-yellow);
+  background-color: var(--color-neon-yellow);
+  color: var(--color-green);
 }
 
 .bn-partner-card__cta:hover {

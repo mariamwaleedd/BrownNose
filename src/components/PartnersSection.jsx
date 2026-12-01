@@ -9,7 +9,7 @@ const PARTNER_CARDS = [
     theme: 'green',
     eyebrow: 'WHOLESALE',
     tagText: 'SAMPLES',
-    tagSub: 'FREE',
+    tagSub: '',
     titleLines: ['POUR', 'OUR', 'BEANS'],
     description:
       'Roasted for cafés, restaurants and offices. Ask for samples and pricing.',
@@ -102,7 +102,7 @@ export default function PartnersSection() {
                 />
                 <span className="bn-partner-card__hangtag-label">
                   <span>{card.tagText}</span>
-                  <small>{card.tagSub}</small>
+                  {card.tagSub && <small>{card.tagSub}</small>}
                 </span>
               </div>
 
