@@ -186,15 +186,22 @@ function CoffeeCard({ product, index, isVisible, cartItems = [], onUpdateQuantit
             decoding="async"
           />
           <span
-            className="bn-bag-card__price-tag"
+            className={`bn-bag-card__price-tag ${
+              selected.price * Math.max(1, currentQty) >= 1000 ? 'is-wide' : ''
+            }`}
             style={{
               left: product.tagLeft,
               top: product.tagTop,
               '--tag-angle': product.tagAngle,
             }}
-            aria-label={`${selected.price} LE`}
+            aria-label={`${selected.price * Math.max(1, currentQty)} LE`}
           >
-            <span className="bn-bag-card__price-num">{selected.price}</span>
+            <span
+              key={selected.price * Math.max(1, currentQty)}
+              className="bn-bag-card__price-num"
+            >
+              {selected.price * Math.max(1, currentQty)}
+            </span>
             <span className="bn-bag-card__price-curr">LE</span>
           </span>
         </div>
@@ -285,7 +292,7 @@ export default function CoffeeSection({ cartItems = [], onUpdateQuantity }) {
       aria-labelledby="coffee-heading"
     >
       <div className="bn-coffee__scallop" aria-hidden="true">
-        <img src={scallopVector} alt="" className="bn-coffee__scallop-img" loading="lazy" decoding="async" />
+        <img src={scallopVector} alt="" className="bn-coffee__scallop-img" decoding="async" />
       </div>
 
       <div className="bn-coffee__body">

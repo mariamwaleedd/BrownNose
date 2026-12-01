@@ -32,6 +32,25 @@
   font-size: clamp(0.76rem, 1vw, 0.92rem);
   font-weight: var(--fw-bold);
   letter-spacing: -0.02em;
+  display: inline-block;
+  animation: bnTagPricePop 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.bn-pricetag__text.is-wide .bn-pricetag__num {
+  font-size: clamp(0.66rem, 0.86vw, 0.8rem);
+}
+
+.bn-pricetag__text.is-wide .bn-pricetag__curr {
+  font-size: clamp(0.42rem, 0.54vw, 0.5rem);
+}
+
+@keyframes bnTagPricePop {
+  from {
+    transform: scale(0.84);
+  }
+  to {
+    transform: scale(1);
+  }
 }
 
 .bn-pricetag__curr {

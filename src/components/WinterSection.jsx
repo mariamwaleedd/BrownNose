@@ -74,7 +74,10 @@ function WinterCard({ product, index, isVisible, cartItems = [], onUpdateQuantit
       className={`bn-winter-card ${isVisible ? 'is-visible' : ''}`}
       style={{ '--winter-delay': `${index * 110}ms` }}
     >
-      <PriceTag price={selected.price} className="bn-winter-card__pricetag" />
+      <PriceTag
+        price={selected.price * Math.max(1, currentQty)}
+        className="bn-winter-card__pricetag"
+      />
 
       <button
         type="button"

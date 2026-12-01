@@ -85,7 +85,13 @@ export default function Home({
         onMouseLeave={handlePointerLeave}
       >
         <div className="bn-hero__bg-wrap" aria-hidden="true">
-          <img src={heroBg} alt="" className="bn-hero__bg" loading="lazy" decoding="async" />
+          <img
+            src={heroBg}
+            alt=""
+            className="bn-hero__bg"
+            fetchPriority="high"
+            decoding="async"
+          />
           <div className="bn-hero__overlay" />
           <div className="bn-hero__spotlight" />
         </div>
@@ -97,7 +103,7 @@ export default function Home({
               alt="Brown Nose"
               className="bn-hero__wordmark"
               draggable="false"
-              loading="lazy"
+              fetchPriority="high"
               decoding="async"
             />
           </div>
@@ -132,7 +138,7 @@ export default function Home({
                   alt="Brown Nose Coffee Character"
                   className="bn-hero__character"
                   draggable="false"
-                  loading="lazy"
+                  fetchPriority="high"
                   decoding="async"
                 />
               </span>
@@ -183,7 +189,10 @@ export default function Home({
         onUpdateQuantity={onUpdateQuantity}
       />
 
-      <SubscriptionSection onUpdateQuantity={onUpdateQuantity} />
+      <SubscriptionSection
+        cartItems={cartItems}
+        onUpdateQuantity={onUpdateQuantity}
+      />
 
       <PartnersSection />
 

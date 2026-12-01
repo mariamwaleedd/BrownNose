@@ -49,12 +49,15 @@ export default function Navbar({
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  const closeSearch = () => {
+    setSearchOpen(false);
+    setSearchQuery('');
+    setSearchResults([]);
+  };
+
   useEffect(() => {
     if (searchOpen) {
       searchInputRef.current?.focus();
-    } else {
-      setSearchQuery('');
-      setSearchResults([]);
     }
   }, [searchOpen]);
 
@@ -80,7 +83,7 @@ export default function Navbar({
     if (!searchOpen) return;
     const handleOutside = (e) => {
       if (searchWrapRef.current && !searchWrapRef.current.contains(e.target)) {
-        setSearchOpen(false);
+        closeSearch();
       }
     };
     document.addEventListener('mousedown', handleOutside);
@@ -155,7 +158,13 @@ export default function Navbar({
             className={`bn-icon-btn bn-icon-btn--search ${searchOpen ? 'is-active' : ''}`}
             aria-label={searchOpen ? 'Close search' : 'Open search'}
             aria-expanded={searchOpen}
-            onClick={() => setSearchOpen((prev) => !prev)}
+            onClick={() => {
+              if (searchOpen) {
+                closeSearch();
+              } else {
+                setSearchOpen(true);
+              }
+            }}
           >
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <circle cx="11" cy="11" r="6.5" stroke="currentColor" strokeWidth="1.6" />

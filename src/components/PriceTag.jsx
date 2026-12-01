@@ -15,8 +15,12 @@ export default function PriceTag({ price, currency = 'LE', className = '' }) {
         loading="lazy"
         decoding="async"
       />
-      <span className="bn-pricetag__text">
-        <span className="bn-pricetag__num">{price}</span>
+      <span
+        className={`bn-pricetag__text ${Number(price) >= 1000 ? 'is-wide' : ''}`}
+      >
+        <span key={price} className="bn-pricetag__num">
+          {price}
+        </span>
         <span className="bn-pricetag__curr">{currency}</span>
       </span>
     </div>

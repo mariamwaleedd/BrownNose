@@ -11,7 +11,6 @@
   height: clamp(46px, 7.5vw, 118px);
   overflow: hidden;
   pointer-events: none;
-  margin-bottom: -8px;
 }
 
 .bn-coffee__scallop-img {
@@ -163,6 +162,25 @@
   font-size: clamp(0.72rem, 1.05vw, 0.92rem);
   font-weight: var(--fw-bold);
   letter-spacing: -0.02em;
+  display: inline-block;
+  animation: bnPriceBump 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.bn-bag-card__price-tag.is-wide .bn-bag-card__price-num {
+  font-size: clamp(0.62rem, 0.88vw, 0.78rem);
+}
+
+.bn-bag-card__price-tag.is-wide .bn-bag-card__price-curr {
+  font-size: clamp(0.42rem, 0.56vw, 0.5rem);
+}
+
+@keyframes bnPriceBump {
+  from {
+    transform: scale(0.84);
+  }
+  to {
+    transform: scale(1);
+  }
 }
 
 .bn-bag-card__price-curr {

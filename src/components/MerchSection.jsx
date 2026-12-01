@@ -94,15 +94,22 @@ function MerchCard({ product, index, isVisible, cartItems = [], onUpdateQuantity
             decoding="async"
           />
           <span
-            className="bn-merch-card__price-tag"
+            className={`bn-merch-card__price-tag ${
+              product.price * Math.max(1, currentQty) >= 1000 ? 'is-wide' : ''
+            }`}
             style={{
               left: product.tagLeft,
               top: product.tagTop,
               '--tag-angle': product.tagAngle,
             }}
-            aria-label={`${product.price} LE`}
+            aria-label={`${product.price * Math.max(1, currentQty)} LE`}
           >
-            <span className="bn-merch-card__price-num">{product.price}</span>
+            <span
+              key={product.price * Math.max(1, currentQty)}
+              className="bn-merch-card__price-num"
+            >
+              {product.price * Math.max(1, currentQty)}
+            </span>
             <span className="bn-merch-card__price-curr">LE</span>
           </span>
         </div>

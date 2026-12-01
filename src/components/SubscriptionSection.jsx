@@ -10,7 +10,7 @@ const FREQUENCIES = [
   { label: 'Monthly', price: 850 },
 ];
 
-export default function SubscriptionSection({ onUpdateQuantity }) {
+export default function SubscriptionSection({ cartItems = [], onUpdateQuantity }) {
   const cardRef = useRef(null);
   const [isVisible, setIsVisible] = useState(false);
   const [brewMethod, setBrewMethod] = useState('Espresso');
@@ -19,6 +19,9 @@ export default function SubscriptionSection({ onUpdateQuantity }) {
   const [subscribedMsg, setSubscribedMsg] = useState('');
 
   const selectedFreq = FREQUENCIES[freqIdx];
+  const subKey = `subscription::${brewMethod} · ${selectedFreq.label}`;
+  const subQty = cartItems.find((entry) => entry.key === subKey)?.qty ?? 0;
+  const displayPrice = selectedFreq.price * Math.max(1, subQty);
 
   useEffect(() => {
     const el = cardRef.current;
@@ -75,7 +78,7 @@ export default function SubscriptionSection({ onUpdateQuantity }) {
             tagPulse ? 'is-pulsing' : ''
           }`}
         >
-          <PriceTag price={selectedFreq.price} className="bn-sub__pricetag" />
+          <PriceTag price={displayPrice} className="bn-sub__pricetag" />
 
           <div className="bn-sub__left">
             <h2 id="sub-heading" className="bn-sub__title">
