@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
+import priceTagImg from '../assets/imgs/pricetag.png';
+import characterLogo from '../assets/imgs/image 49.png';
 import './PartnersSection.css';
 
 const PARTNER_CARDS = [
@@ -6,9 +8,12 @@ const PARTNER_CARDS = [
     id: 'wholesale',
     theme: 'green',
     eyebrow: 'WHOLESALE',
+    tagText: 'SAMPLES',
+    tagSub: 'FREE',
     titleLines: ['POUR', 'OUR', 'BEANS'],
     description:
-      'Roasted for cafés, restaurants and offices. ask for samples and pricing.',
+      'Roasted for cafés, restaurants and offices. Ask for samples and pricing.',
+    perks: ['Small-Batch Roasts', 'Weekly Delivery', 'Barista Training'],
     cta: 'Get In Touch',
     placeholder: 'Café / Office name',
     submitLabel: 'Request Samples',
@@ -17,9 +22,12 @@ const PARTNER_CARDS = [
     id: 'catering',
     theme: 'coral',
     eyebrow: 'CATERING + EVENTS',
+    tagText: 'POP-UP',
+    tagSub: 'BAR',
     titleLines: ['BROWN', 'NOSE AT', 'YOUR PARTY'],
     description:
       'We bring the coffee, the cart and the baristas to weddings, launches and pop-ups.',
+    perks: ['Espresso Cart', 'Custom Cups', 'Winter Specials'],
     cta: 'Book Us',
     placeholder: 'Event type & guest count',
     submitLabel: 'Send Booking Request',
@@ -30,6 +38,7 @@ export default function PartnersSection() {
   const sectionRef = useRef(null);
   const [isVisible, setIsVisible] = useState(false);
   const [activeModal, setActiveModal] = useState(null);
+  const [selectedPerk, setSelectedPerk] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [formState, setFormState] = useState({ name: '', detail: '', email: '' });
 
@@ -49,10 +58,15 @@ export default function PartnersSection() {
     return () => observer.disconnect();
   }, []);
 
-  const openModal = (card) => {
+  const openModal = (card, prefillPerk = '') => {
     setActiveModal(card);
     setSubmitted(false);
-    setFormState({ name: '', detail: '', email: '' });
+    setSelectedPerk(prefillPerk);
+    setFormState({
+      name: '',
+      detail: prefillPerk ? `${prefillPerk} — ` : '',
+      email: '',
+    });
   };
 
   const handleSubmit = (e) => {
@@ -76,6 +90,33 @@ export default function PartnersSection() {
               key={card.id}
               className={`bn-partner-card bn-partner-card--${card.theme}`}
             >
+              {/* Hanging price-tag badge matching Coffee / Winter / Subscription cards */}
+              <div className="bn-partner-card__hangtag" aria-hidden="true">
+                <img
+                  src={priceTagImg}
+                  alt=""
+                  className="bn-partner-card__hangtag-img"
+                  draggable="false"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span className="bn-partner-card__hangtag-label">
+                  <span>{card.tagText}</span>
+                  <small>{card.tagSub}</small>
+                </span>
+              </div>
+
+              {/* Subtle peeking character stamp */}
+              <img
+                src={characterLogo}
+                alt=""
+                aria-hidden="true"
+                className="bn-partner-card__mascot"
+                draggable="false"
+                loading="lazy"
+                decoding="async"
+              />
+
               <span className="bn-partner-card__eyebrow">{card.eyebrow}</span>
               <h2 className="bn-partner-card__title">
                 {card.titleLines.map((line) => (
@@ -83,6 +124,20 @@ export default function PartnersSection() {
                 ))}
               </h2>
               <p className="bn-partner-card__copy">{card.description}</p>
+
+              <div className="bn-partner-card__perks" aria-label={`${card.eyebrow} highlights`}>
+                {card.perks.map((perk) => (
+                  <button
+                    key={perk}
+                    type="button"
+                    className="bn-partner-card__perk"
+                    onClick={() => openModal(card, perk)}
+                  >
+                    {perk}
+                  </button>
+                ))}
+              </div>
+
               <button
                 type="button"
                 className="bn-partner-card__cta"
@@ -114,7 +169,10 @@ export default function PartnersSection() {
             >
               ✕
             </button>
-            <span className="bn-modal__eyebrow">{activeModal.eyebrow}</span>
+            <span className="bn-modal__eyebrow">
+              {activeModal.eyebrow}
+              {selectedPerk ? ` · ${selectedPerk}` : ''}
+            </span>
             <h3 id="partner-modal-title" className="bn-modal__title">
               {activeModal.titleLines.join(' ')}
             </h3>
